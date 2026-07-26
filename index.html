@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🧠 脑筋急转弯</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes slideUp{0%{transform:translateY(20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-300px) rotate(720deg);opacity:0}}
+@keyframes comboPop{0%{transform:scale(1)}30%{transform:scale(1.8)}100%{transform:scale(1)}}
+body{font-family:system-ui,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;color:#333;overflow-x:hidden}
+.header{text-align:center;padding:24px 16px 8px;color:#fff}
+.header h1{font-size:28px;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+.score-badge{font-size:14px;opacity:.9;margin-top:4px}
+
+.menu-card{background:rgba(255,255,255,.95);border-radius:18px;padding:28px 20px;margin:16px 14px;text-align:center;animation:slideUp .4s ease}
+.menu-card h2{font-size:18px;margin-bottom:8px}
+.menu-card .sub{font-size:13px;color:#999;margin-bottom:18px}
+.menu-card input{border:2px solid #667eea;border-radius:10px;padding:12px;font-size:16px;text-align:center;width:100%;margin-bottom:14px;outline:none}
+.diff-row{display:flex;gap:8px;margin-bottom:14px}
+.diff-btn{flex:1;position:relative;z-index:10;pointer-events:auto;padding:12px 8px;border:2px solid #ddd;border-radius:10px;background:#fff;font-size:14px;cursor:pointer;transition:all .2s}
+.diff-btn.sel{border-color:#667eea;background:#667eea;color:#fff;font-weight:bold;transform:scale(1.05)}
+.diff-btn:active{transform:scale(.95)}
+.diff-info{font-size:12px;color:#999;margin-bottom:14px}
+.btn{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;width:100%;cursor:pointer;font-weight:bold;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 15px rgba(102,126,234,.3);transition:all .2s}
+.btn:active{transform:scale(.97);box-shadow:0 2px 8px rgba(102,126,234,.2)}
+
+.quiz-card{background:rgba(255,255,255,.95);border-radius:18px;padding:20px;margin:14px;animation:slideUp .3s ease}
+.round-info{font-size:13px;color:#999;margin-bottom:8px;display:flex;justify-content:space-between}
+.combo-badge{background:#FFD700;color:#333;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold;animation:comboPop .3s;display:none}
+.combo-badge.show{display:inline-block}
+.question-box{background:linear-gradient(135deg,#f5f7fa,#c3cfe2);border-radius:14px;padding:28px 18px;margin-bottom:14px;min-height:80px;display:flex;align-items:center;justify-content:center}
+.question-text{font-size:19px;line-height:28px;text-align:center;font-weight:500}
+.timer-fill{height:6px;border-radius:3px;transition:width 1s linear}
+.quiz-card input{border:2px solid #ddd;border-radius:12px;padding:14px 16px;font-size:17px;width:100%;margin-bottom:10px;outline:none;transition:border .2s}
+.quiz-card input:focus{border-color:#667eea}
+.feedback{text-align:center;padding:8px;border-radius:10px;margin-bottom:10px;font-size:14px;font-weight:bold;display:none}
+.feedback.正确{background:#E8F5E9;color:#2E7D32;display:block;animation:bounce .4s}
+.feedback.错误{background:#FFEBEE;color:#C62828;display:block;animation:shake .4s}
+
+.result-card{text-align:center;padding:30px 20px;background:rgba(255,255,255,.95);margin:16px 14px;border-radius:18px;animation:pop .5s ease}
+.result-emoji{font-size:70px;display:block;margin-bottom:8px}
+.result-stars{font-size:28px;margin-bottom:8px}
+.result-text{font-size:18px;display:block;margin-bottom:3px;font-weight:bold}
+.result-sub{font-size:13px;color:#999;margin-bottom:6px}
+.result-score{font-size:16px;color:#667eea;font-weight:bold;display:block;margin-bottom:10px}
+.result-time{font-size:13px;color:#999;margin-bottom:16px}
+.btn-outline{background:#fff;color:#667eea;border:2px solid #667eea;box-shadow:none;margin-bottom:8px}
+
+.rank-card{background:rgba(255,255,255,.95);border-radius:18px;padding:18px;margin:14px}
+.rank-card h2{font-size:17px;text-align:center;margin-bottom:14px;color:#667eea}
+.rank-item{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.rank-num{width:28px;height:28px;border-radius:50%;background:#f0f0f0;text-align:center;line-height:28px;font-size:13px;font-weight:bold;margin-right:10px;flex-shrink:0}
+.rank-item:nth-child(1) .rank-num{background:linear-gradient(135deg,#FFD700,#FFA000);color:#fff}
+.rank-item:nth-child(2) .rank-num{background:linear-gradient(135deg,#C0C0C0,#909090);color:#fff}
+.rank-item:nth-child(3) .rank-num{background:linear-gradient(135deg,#CD7F32,#A0522D);color:#fff}
+.rank-name{flex:1;font-size:14px}.rank-score{font-size:14px;font-weight:bold;color:#667eea;margin-right:8px}.rank-level{font-size:11px;color:#999}
+
+.multi-card{background:rgba(255,255,255,.95);border-radius:18px;padding:20px;margin:14px}
+.multi-card h2{font-size:16px;text-align:center;margin-bottom:12px;color:#667eea}
+.player-row{display:flex;gap:10px;margin-bottom:12px}
+.player-slot{flex:1;background:#f8f8f8;border-radius:10px;padding:12px 8px;text-align:center;font-size:12px}
+.player-slot .p-name{font-weight:bold;font-size:14px;display:block}
+.player-slot .p-score{color:#667eea;font-weight:bold;display:block}
+.player-slot.active{border:2px solid #667eea;background:#f0f0ff}
+.share-box{background:#f8f8f8;border-radius:10px;padding:12px;text-align:center;margin-top:10px;word-break:break-all;font-size:13px;color:#666}
+
+.history-card{margin:14px;background:rgba(255,255,255,.95);border-radius:18px;padding:16px}
+.h-item{padding:7px 0;border-bottom:1px solid #f5f5f5;font-size:13px;line-height:19px}
+.h-item .ok{color:#2E7D32}.h-item .no{color:#C62828}.h-item .a{color:#999;font-size:11px}
+
+.tabs{display:flex;margin:8px 14px;background:rgba(255,255,255,.9);border-radius:12px;overflow:hidden}
+.tab{flex:1;text-align:center;padding:14px;font-size:14px;color:#999;cursor:pointer;user-select:none;transition:all .2s}
+.tab.on{color:#667eea;font-weight:bold;background:rgba(255,255,255,.95)}
+.empty-msg{text-align:center;color:#999;padding:20px;font-size:14px}
+.confetti-piece{position:fixed;width:12px;height:12px;border-radius:3px;pointer-events:none;z-index:9999;animation:confetti 2s ease-out forwards}
+</style>
+</head>
+<body>
+
+<div class="header"><h1>🧠 脑筋急转弯</h1><div class="score-badge" id="badge"></div></div>
+<div class="tabs" id="tabs" style="display:none"><div class="tab on" id="tabQ">📝 答题</div><div class="tab" id="tabR">🏆 排行</div><div class="tab" id="tabH">📋 记录</div><div class="tab" id="tabM">👥 对战</div></div>
+
+<!-- menu -->
+<div class="menu-card" id="menu">
+  <h2>取个名字，开动脑筋！</h2>
+  <input id="nameIn" placeholder="你的昵称" maxlength="8">
+  <div class="sub">选择难度</div>
+  <div class="diff-row">
+    <div class="diff-btn sel" id="diff1">😊 简单<br><small>20秒/题</small></div>
+    <div class="diff-btn" id="diff2">🤔 中等<br><small>15秒/题</small></div>
+    <div class="diff-btn" id="diff3">😈 困难<br><small>10秒/题</small></div>
+  </div>
+  <div class="diff-info">简单20s · 中等15s · 困难10s</div>
+  <button class="btn" id="btnGo">🚀 开始挑战</button>
+  <div style="color:#FF4D4F;font-size:13px;margin-top:8px;display:none" id="loginErr">先输入昵称哦</div>
+</div>
+
+<!-- quiz -->
+<div class="quiz-card" id="quiz" style="display:none">
+  <div class="round-info"><span id="roundTxt"></span><span class="combo-badge" id="comboBadge"></span></div>
+  <div class="question-box"><span class="question-text" id="qText"></span></div>
+  
+  
+  <div class="feedback" id="fb"></div>
+  <input id="aIn" placeholder="输入你的答案"><button class="btn" id="btnSub">提交</button><button class="btn btn-outline" id="btnBack" style="margin-top:8px;font-size:13px;padding:10px">🔙 返回选择难度</button>
+</div>
+
+<!-- result -->
+<div class="result-card" id="result" style="display:none">
+  <span class="result-emoji" id="rEmoji">🏆</span>
+  <div class="result-stars" id="rStars"></div>
+  <span class="result-text" id="rText"></span>
+  <span class="result-sub" id="rSub"></span>
+  <span class="result-score" id="rScore"></span>
+  <span class="result-time" id="rTime"></span>
+  <button class="btn" id="btnAgain" style="margin-bottom:8px">再来一局</button>
+  <button class="btn btn-outline" id="btnRank">查看排行</button>
+</div>
+
+<!-- rank -->
+<div class="rank-card" id="rank" style="display:none"><h2>🏆 排行榜</h2><div id="rankList"></div></div>
+
+<!-- multi -->
+<div class="multi-card" id="multi" style="display:none">
+  <h2>👥 多人对战</h2>
+  <div class="player-row" id="players"></div>
+  <button class="btn btn-outline" id="btnShare" style="margin-bottom:10px" onclick="shareLink()" ontouchend="shareLink();event.preventDefault()">📤 邀请好友对战</button>
+  <div class="share-box" id="shareBox" style="display:none">
+    <p>把这个链接发给朋友，两个人都在同一页面就能看到彼此的分数：</p>
+    <p id="shareUrl" style="font-weight:bold;margin-top:6px;color:#667eea;word-break:break-all;font-size:12px"></p>
+  </div>
+</div>
+
+<!-- history -->
+<div class="history-card" id="hist" style="display:none"><h3 style="margin-bottom:10px;font-size:15px;color:#666">📋 答题记录</h3><div id="histList"></div></div>
+
+<script>
+(function(){
+"use strict";
+
+// === 音效 (Web Audio) ===
+var AC=window.AudioContext||window.webkitAudioContext;
+var ctx=AC?new AC():null;
+function beep(f,d,ty){if(!ctx)return;try{var o=ctx.createOscillator();var g=ctx.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+function sfx_ok(){beep(523,.07);setTimeout(function(){beep(659,.07)},70);setTimeout(function(){beep(784,.12)},140)}
+function sfx_no(){beep(200,.2,'square')}
+function sfx_tick(){beep(880,.03)}
+function sfx_win(){beep(523,.1);setTimeout(function(){beep(659,.1)},100);setTimeout(function(){beep(784,.1)},200);setTimeout(function(){beep(1047,.25)},300)}
+
+// === 题库 ===
+var QS=[{q:"什么东西越洗越脏？",a:"水"},{q:"什么人一年只上一天班？",a:"圣诞老人"},{q:"什么车寸步难行？",a:"风车"},{q:"什么时候1+1不等于2？",a:"算错的时候"},{q:"什么花不能浇水？",a:"烟花"},{q:"什么桥不能走？",a:"鹊桥"},{q:"什么人最不怕冷？",a:"雪人"},{q:"什么蛋中看不中吃？",a:"脸蛋"},{q:"什么鸡没有毛？",a:"田鸡"},{q:"什么鱼不能吃？",a:"木鱼"},{q:"什么鸟不会飞？",a:"鸵鸟"},{q:"什么瓜不能吃？",a:"傻瓜"},{q:"什么河没有水？",a:"银河"},{q:"什么书买不到？",a:"遗书"},{q:"什么东西借了不用还？",a:"光"},{q:"什么东西越晒越湿？",a:"冰"},{q:"什么门永远关不上？",a:"球门"},{q:"什么话世界通用？",a:"电话"},{q:"什么东西越生气越大？",a:"气球"},{q:"什么东西有头没脚？",a:"火柴"}];
+var QM=[{q:"什么东西买的人知道用的人知道只有自己不知道？",a:"棺材"},{q:"什么时候四减一等于五？",a:"四个角切掉一个"},{q:"什么东西越用越有钱？",a:"存钱罐"},{q:"什么东西越热越高？",a:"温度计"},{q:"什么东西破了比不破好？",a:"纪录"},{q:"什么布剪不断？",a:"瀑布"},{q:"什么票最危险？",a:"绑票"},{q:"什么东西走的比风还快？",a:"消息"},{q:"什么表不能看时间？",a:"水表"},{q:"什么时候10+4=2？",a:"下午两点"},{q:"什么东西一直往上走但从不回来？",a:"年龄"},{q:"什么数字最听话？",a:"一百（百依百顺）"},{q:"什么时候钟表走得最快？",a:"闹钟响的时候"},{q:"什么东西看不见但能让你摔倒？",a:"坑"},{q:"什么海最值钱？",a:"脑海"},{q:"什么人不用电？",a:"缅甸人（免电）"},{q:"什么东西人人见过却没人说得出颜色？",a:"空气"},{q:"什么东西外面热里面冷？",a:"热水瓶"},{q:"什么东西你越想让别人知道别人越不想知道？",a:"秘密"},{q:"什么东西一次性用两次？",a:"筷子"}];
+var QH=[{q:"什么东西你越想抓住它就越抓不住？",a:"沙子"},{q:"什么东西早上四条腿中午两条腿晚上三条腿？",a:"人"},{q:"一个人掉进水里头发却没湿，为什么？",a:"他是光头"},{q:"一头头朝北的牛原地右转三圈再左转两圈，尾巴朝哪？",a:"朝下"},{q:"什么时候一看就知道大难临头？",a:"看到大难两个字"},{q:"什么东西你走它就走你停它就停？",a:"影子"},{q:"什么东西所有人都想拥有但拥有了都嫌累赘？",a:"负担"},{q:"什么时候人人都是百万富翁？",a:"玩游戏的时候"},{q:"什么东西拿起来很轻放下去很重？",a:"包袱"},{q:"什么样的路永远走不到尽头？",a:"思路"},{q:"什么东西无处不在却没人想看见？",a:"黑暗"},{q:"什么东西越分越多？",a:"快乐"},{q:"世界上什么话最多人讲却最少人听懂？",a:"梦话"},{q:"什么时候面前放一堆钱不敢拿？",a:"假钱的时候"},{q:"什么东西人人都见过却永远忘不掉？",a:"自己的脸"},{q:"什么东西可以将世界连在一起却只有一条线？",a:"网线"},{q:"什么东西越多人用越不值钱？",a:"秘密"},{q:"什么猫不会抓老鼠？",a:"熊猫"},{q:"什么时候你确定是世界末日到了？",a:"停电的时候"},{q:"什么时候你确定你离成功只差一步？",a:"做对99%的题目的时候"}];
+
+var S={nick:'',score:0,round:1,ok:0,list:[],hist:[],tmr:null,left:20,level:1,combo:0,maxCombo:0,startTime:0};
+var DT={1:20,2:15,3:10};var DB={1:1,2:2,3:3};
+function G(id){return document.getElementById(id)}
+
+function setDiff(l){S.level=l;document.querySelectorAll('.diff-btn').forEach(function(b,i){b.classList.toggle('sel',i+1===l)})}
+setDiff(1);
+
+function login(){
+  var n=G('nameIn').value.trim();
+  if(!n){G('loginErr').style.display='';return}
+  G('loginErr').style.display='none';S.nick=n;
+  S.score=parseInt(localStorage.getItem('bt_'+n)||0,10);
+  localStorage.setItem('bt_nick',n);localStorage.setItem('bt_lv_'+n,S.level);
+  G('badge').textContent=n+' · '+S.score+'分';
+  G('menu').style.display='none';G('tabs').style.display='flex';start();
+}
+
+function start(){
+  S.round=1;S.ok=0;S.hist=[];S.combo=0;S.maxCombo=0;S.startTime=Date.now();
+  var pool=S.level===3?QH:S.level===2?QS.concat(QM):QS;
+  S.list=pool.slice().sort(function(){return Math.random()-0.5}).slice(0,10);
+  G('result').style.display='none';G('rank').style.display='none';G('hist').style.display='none';
+  G('multi').style.display='none';G('quiz').style.display='block';G('comboBadge').style.display='none';
+  next();
+}
+
+function next(){
+  if(S.round>10) return end();
+  G('qText').textContent=S.list[S.round-1].q;
+  G('roundTxt').textContent='第 '+S.round+'/10 题 · '+['','简单','中等','困难'][S.level];
+  G('aIn').value='';G('fb').className='feedback';G('fb').style.display='none';
+  clearInterval(S.tmr);
+  setTimeout(function(){G('aIn').focus()},100);
+}
+
+function submit(){
+  var u=G('aIn').value.trim();
+  var c=S.list[S.round-1].a;var qq=S.list[S.round-1].q;
+  // 模糊匹配：去掉空格、部分匹配
+  var uClean=u.replace(/\s/g,'');var cClean=c.replace(/\s/g,'');
+  var ok=!!(u&&uClean.length>0&&(cClean.indexOf(uClean)>=0||uClean.indexOf(cClean)>=0||uClean.length>=2&&cClean.indexOf(uClean.substring(0,uClean.length-1))>=0));
+  S.hist.push({q:qq,a:c,ok:ok});
+  if(ok){S.ok++;S.combo++;if(S.combo>S.maxCombo)S.maxCombo=S.combo;sfx_ok();spawnConfetti()}
+  else{S.combo=0;sfx_no()}
+  var fb=G('fb');
+  if(ok){fb.className='feedback 正确';fb.textContent='✅ 正确！连击 ×'+S.combo+'（+'+DB[S.level]+'分）'}
+  else{fb.className='feedback 错误';fb.textContent='❌ 答案是：'+c}
+  if(S.combo>=3){G('comboBadge').textContent='🔥 '+S.combo+'连击';G('comboBadge').style.display='inline-block'}
+  else{G('comboBadge').style.display='none'}
+  S.round++;G('aIn').value='';
+  setTimeout(next, ok?700:2000);
+}
+
+function spawnConfetti(){
+  var colors=['#FFD700','#FF6B6B','#51CF66','#667eea','#FF922B','#F06595'];
+  for(var i=0;i<15;i++){
+    var p=document.createElement('div');p.className='confetti-piece';
+    p.style.left=Math.random()*100+'%';p.style.top='50%';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.width=8+Math.random()*12+'px';p.style.height=8+Math.random()*12+'px';
+    p.style.animationDuration=1.5+Math.random()*2+'s';
+    p.style.animationDelay=Math.random()*.3+'s';
+    document.body.appendChild(p);setTimeout(function(){p.remove()},3500);
+  }
+}
+
+function end(){
+  G('quiz').style.display='none';G('result').style.display='block';
+  var bonus=DB[S.level];var earned=S.ok*bonus+S.maxCombo*2+(S.maxCombo>=5?10:0);
+  S.score+=earned;
+  var rate=S.ok/10;var stars='';
+  if(rate>=0.9)stars='⭐⭐⭐⭐⭐';else if(rate>=0.7)stars='⭐⭐⭐⭐';else if(rate>=0.5)stars='⭐⭐⭐';else if(rate>=0.3)stars='⭐⭐';else stars='⭐';
+  G('rText').textContent=S.ok+'/10 ['+['','简单','中等','困难'][S.level]+']';
+  G('rSub').textContent='最高连击 '+S.maxCombo+' 次';
+  G('rStars').textContent=stars;G('rScore').textContent='+'+earned+' 积分 · 总分 '+S.score;
+  var t=Math.round((Date.now()-S.startTime)/1000);G('rTime').textContent='用时 '+t+'秒';
+  G('rEmoji').textContent=S.ok>=8?'🎉':S.ok>=5?'👍':'💪';
+  localStorage.setItem('bt_'+S.nick,S.score);localStorage.setItem('bt_lv_'+S.nick,S.level);
+  G('badge').textContent=S.nick+' · '+S.score+'分';
+  if(rate>=0.7)sfx_win();
+  renderHist();renderMulti();
+}
+
+function goTab(t){
+  var tabs=document.querySelectorAll('.tab');
+  ['q','r','h','m'].forEach(function(x,i){tabs[i].className='tab'+(t===x?' on':'')});
+  G('quiz').style.display='none';G('result').style.display='none';G('rank').style.display='none';
+  G('hist').style.display='none';G('multi').style.display='none';
+  if(t==='q'){if(S.round>10)G('result').style.display='block';else G('quiz').style.display='block'}
+  if(t==='r'){G('rank').style.display='block';renderRank()}
+  if(t==='h'){G('hist').style.display='block';renderHist()}
+  if(t==='m'){G('multi').style.display='block';renderMulti()}
+}
+
+function renderRank(){
+  var scores=[];
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);if(k.indexOf('bt_')===0&&k!=='bt_nick'&&k.indexOf('bt_lv_')<0){
+      var n=k.replace('bt_','');var lv=parseInt(localStorage.getItem('bt_lv_'+n)||1,10);
+      scores.push({n:n,s:parseInt(localStorage.getItem(k),10),l:lv});
+    }
+  }
+  scores.sort(function(a,b){return b.s-a.s});
+  var dl={1:'简单',2:'中等',3:'困难'};
+  var h=scores.length?scores.map(function(x,i){return'<div class="rank-item"><div class="rank-num">'+(i+1)+'</div><div class="rank-name">'+x.n+'</div><div class="rank-level">'+dl[x.l]+'</div><div class="rank-score">'+x.s+'分</div></div>'}).join(''):'<div class="empty-msg">还没有人挑战，你来当第一！</div>';
+  G('rankList').innerHTML=h;
+}
+
+function renderMulti(){
+  var scores=[];
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('bt_')===0&&k!=='bt_nick'&&k.indexOf('bt_lv_')<0){scores.push({n:k.replace('bt_',''),s:parseInt(localStorage.getItem(k),10)})}}
+  scores.sort(function(a,b){return b.s-a.s});var h='';
+  for(var i=0;i<Math.min(scores.length,4);i++){h+='<div class="player-slot'+(scores[i].n===S.nick?' active':'')+'"><span class="p-name">'+scores[i].n+'</span><span class="p-score">'+scores[i].s+'分</span></div>'}
+  if(scores.length<4)for(var i=scores.length;i<4;i++){h+='<div class="player-slot"><span class="p-name">虚位以待</span><span class="p-score">-</span></div>'}
+  G('players').innerHTML=h;
+}
+
+function shareLink(){G('shareBox').style.display='block';G('shareUrl').textContent=window.location.href;try{navigator.clipboard.writeText(window.location.href)}catch(e){}}
+
+function renderHist(){
+  var h=S.hist.length?S.hist.slice().reverse().map(function(x){return'<div class="h-item"><span class="'+(x.ok?'ok':'no')+'">'+(x.ok?'✅':'❌')+' '+x.q+'</span> <span class="a">答案：'+x.a+'</span></div>'}).join(''):'<div class="empty-msg">暂无答题记录</div>';
+  G('histList').innerHTML=h;
+}
+
+function backToMenu(){
+  clearInterval(S.tmr);
+  G('quiz').style.display='none';
+  G('result').style.display='none';
+  G('tabs').style.display='none';
+  G('menu').style.display='block';
+  G('menu').style.animation='slideUp .4s ease';
+}
+
+
+// 事件绑定
+['diff1','diff2','diff3'].forEach(function(id,lvl){var btn=G(id);btn.addEventListener('click',function(){setDiff(lvl+1)});btn.addEventListener('touchend',function(e){e.preventDefault();setDiff(lvl+1)})});
+G('btnGo').addEventListener('click',login);G('btnGo').addEventListener('touchend',function(e){e.preventDefault();login()});
+G('nameIn').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+G('btnSub').addEventListener('click',submit);G('btnSub').addEventListener('touchend',function(e){e.preventDefault();submit()});
+G('aIn').addEventListener('keydown',function(e){if(e.key==='Enter')submit()});
+G('btnAgain').addEventListener('click',start);G('btnAgain').addEventListener('touchend',function(e){e.preventDefault();start()});
+G('btnRank').addEventListener('click',function(){goTab('r')});G('btnRank').addEventListener('touchend',function(e){e.preventDefault();goTab('r')});
+G('btnBack').addEventListener('click',backToMenu);G('btnBack').addEventListener('touchend',function(e){e.preventDefault();backToMenu()});
+G('tabQ').addEventListener('click',function(){goTab('q')});G('tabQ').addEventListener('touchend',function(e){e.preventDefault();goTab('q')});
+G('tabR').addEventListener('click',function(){goTab('r')});G('btnRank').addEventListener('touchend',function(e){e.preventDefault();goTab('r')});G('tabR').addEventListener('touchend',function(e){e.preventDefault();goTab('r')});
+G('tabH').addEventListener('click',function(){goTab('h')});G('tabH').addEventListener('touchend',function(e){e.preventDefault();goTab('h')});
+G('tabM').addEventListener('click',function(){goTab('m')});G('tabM').addEventListener('touchend',function(e){e.preventDefault();goTab('m')});
+
+// 恢复
+var saved=localStorage.getItem('bt_nick');
+if(saved){S.nick=saved;S.score=parseInt(localStorage.getItem('bt_'+saved)||0,10);S.level=parseInt(localStorage.getItem('bt_lv_'+saved)||1,10);setDiff(S.level);G('badge').textContent=S.nick+' · '+S.score+'分';G('menu').style.display='none';G('tabs').style.display='flex';start()}
+})();
+</script>
+</body>
+</html>
