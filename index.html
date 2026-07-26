@@ -5,85 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>🧠 脑筋急转弯</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 @keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
-@keyframes slideUp{0%{transform:translateY(20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes slideUp{0%{transform:translateY(30px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-300px) rotate(720deg);opacity:0}}
-@keyframes comboPop{0%{transform:scale(1)}30%{transform:scale(1.8)}100%{transform:scale(1)}}
-body{font-family:system-ui,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;color:#333;overflow-x:hidden}
-.header{text-align:center;padding:24px 16px 8px;color:#fff}
-.header h1{font-size:28px;text-shadow:0 2px 4px rgba(0,0,0,.2)}
-.score-badge{font-size:14px;opacity:.9;margin-top:4px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(255,107,53,.4)}50%{box-shadow:0 0 40px rgba(255,107,53,.8)}}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:linear-gradient(180deg,#0f0c29,#302b63,#24243e);min-height:100vh;color:#fff;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 20%,rgba(255,107,53,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(102,126,234,.15) 0%,transparent 50%);pointer-events:none;z-index:0}
+.header{text-align:center;padding:30px 16px 12px;position:relative;z-index:1}
+.header h1{font-size:32px;font-weight:900;background:linear-gradient(135deg,#FFD700,#FF6B35,#FF69B4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));animation:float 3s ease-in-out infinite}
+.score-badge{font-size:15px;opacity:.8;margin-top:6px;font-weight:700;letter-spacing:1px}
 
-.menu-card{background:rgba(255,255,255,.95);border-radius:18px;padding:28px 20px;margin:16px 14px;text-align:center;animation:slideUp .4s ease}
-.menu-card h2{font-size:18px;margin-bottom:8px}
-.menu-card .sub{font-size:13px;color:#999;margin-bottom:18px}
-.menu-card input{border:2px solid #667eea;border-radius:10px;padding:12px;font-size:16px;text-align:center;width:100%;margin-bottom:14px;outline:none}
-.diff-row{display:flex;gap:8px;margin-bottom:14px}
-.diff-btn{flex:1;position:relative;z-index:10;pointer-events:auto;padding:12px 8px;border:2px solid #ddd;border-radius:10px;background:#fff;font-size:14px;cursor:pointer;transition:all .2s}
-.diff-btn.sel{border-color:#667eea;background:#667eea;color:#fff;font-weight:bold;transform:scale(1.05)}
+.menu-card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:32px 24px;margin:16px 14px;text-align:center;animation:slideUp .5s ease;position:relative;z-index:1}
+.menu-card h2{font-size:20px;color:#fff;margin-bottom:8px;font-weight:700}
+.menu-card .sub{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:20px}
+.menu-card input{border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:14px;font-size:16px;text-align:center;width:100%;margin-bottom:16px;outline:none;background:rgba(255,255,255,.1);color:#fff;transition:all .3s}
+.menu-card input:focus{border-color:#FF6B35;background:rgba(255,107,53,.1);box-shadow:0 0 20px rgba(255,107,53,.2)}
+.menu-card input::placeholder{color:rgba(255,255,255,.3)}
+.diff-row{display:flex;gap:10px;margin-bottom:16px}
+.diff-btn{flex:1;padding:14px 8px;border:2px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:14px;cursor:pointer;transition:all .3s;font-weight:700;position:relative;z-index:10;pointer-events:auto}
+.diff-btn.sel{border-color:#FFD700;background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(255,107,53,.2));color:#FFD700;transform:scale(1.05);box-shadow:0 0 25px rgba(255,215,0,.3)}
 .diff-btn:active{transform:scale(.95)}
-.diff-info{font-size:12px;color:#999;margin-bottom:14px}
-.btn{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;width:100%;cursor:pointer;font-weight:bold;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 15px rgba(102,126,234,.3);transition:all .2s}
-.btn:active{transform:scale(.97);box-shadow:0 2px 8px rgba(102,126,234,.2)}
+.diff-info{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:16px}
+.btn{background:linear-gradient(135deg,#FF6B35,#FF8C42);color:#fff;border:none;border-radius:14px;padding:16px;font-size:17px;width:100%;cursor:pointer;font-weight:700;box-shadow:0 6px 20px rgba(255,107,53,.3);transition:all .3s;position:relative;z-index:1;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.btn:active{transform:scale(.96);box-shadow:0 3px 10px rgba(255,107,53,.2)}
+.btn:active::after{left:100%}
 
-.quiz-card{background:rgba(255,255,255,.95);border-radius:18px;padding:20px;margin:14px;animation:slideUp .3s ease}
-.round-info{font-size:13px;color:#999;margin-bottom:8px;display:flex;justify-content:space-between}
-.combo-badge{background:#FFD700;color:#333;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold;animation:comboPop .3s;display:none}
+.quiz-card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:24px;margin:14px;animation:slideUp .3s ease;position:relative;z-index:1}
+.round-info{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.combo-badge{background:linear-gradient(135deg,#FFD700,#FFA000);color:#333;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:900;display:none}
 .combo-badge.show{display:inline-block}
-.question-box{background:linear-gradient(135deg,#f5f7fa,#c3cfe2);border-radius:14px;padding:28px 18px;margin-bottom:14px;min-height:80px;display:flex;align-items:center;justify-content:center}
-.question-text{font-size:19px;line-height:28px;text-align:center;font-weight:500}
-.timer-fill{height:6px;border-radius:3px;transition:width 1s linear}
-.quiz-card input{border:2px solid #ddd;border-radius:12px;padding:14px 16px;font-size:17px;width:100%;margin-bottom:10px;outline:none;transition:border .2s}
-.quiz-card input:focus{border-color:#667eea}
-.feedback{text-align:center;padding:8px;border-radius:10px;margin-bottom:10px;font-size:14px;font-weight:bold;display:none}
-.feedback.正确{background:#E8F5E9;color:#2E7D32;display:block;animation:bounce .4s}
-.feedback.错误{background:#FFEBEE;color:#C62828;display:block;animation:shake .4s}
+.question-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:32px 20px;margin-bottom:16px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.question-text{font-size:20px;line-height:30px;text-align:center;font-weight:700;color:#fff}
+.quiz-card input{border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px;font-size:17px;width:100%;margin-bottom:12px;outline:none;background:rgba(255,255,255,.1);color:#fff;transition:all .3s}
+.quiz-card input:focus{border-color:#FFD700;background:rgba(255,215,0,.1);box-shadow:0 0 20px rgba(255,215,0,.2)}
+.quiz-card input::placeholder{color:rgba(255,255,255,.3)}
+.feedback{text-align:center;padding:10px;border-radius:12px;margin-bottom:12px;font-size:15px;font-weight:700;display:none}
+.feedback.\6b63\786e,.feedback.正确{background:rgba(46,125,50,.2);color:#81C784;display:block;animation:bounce .4s}
+.feedback.\9519\8bef,.feedback.错误{background:rgba(198,40,40,.2);color:#EF5350;display:block;animation:shake .4s}
 
-.result-card{text-align:center;padding:30px 20px;background:rgba(255,255,255,.95);margin:16px 14px;border-radius:18px;animation:pop .5s ease}
-.result-emoji{font-size:70px;display:block;margin-bottom:8px}
-.result-stars{font-size:28px;margin-bottom:8px}
-.result-text{font-size:18px;display:block;margin-bottom:3px;font-weight:bold}
-.result-sub{font-size:13px;color:#999;margin-bottom:6px}
-.result-score{font-size:16px;color:#667eea;font-weight:bold;display:block;margin-bottom:10px}
-.result-time{font-size:13px;color:#999;margin-bottom:16px}
-.btn-outline{background:#fff;color:#667eea;border:2px solid #667eea;box-shadow:none;margin-bottom:8px}
+.result-card{text-align:center;padding:36px 24px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);margin:16px 14px;border-radius:24px;animation:pop .5s ease;position:relative;z-index:1}
+.result-emoji{font-size:80px;display:block;margin-bottom:12px;animation:float 2s ease-in-out infinite}
+.result-stars{font-size:32px;margin-bottom:10px}
+.result-text{font-size:20px;display:block;margin-bottom:4px;font-weight:700;color:#fff}
+.result-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:6px}
+.result-score{font-size:18px;font-weight:900;display:block;margin-bottom:12px;background:linear-gradient(135deg,#FFD700,#FF6B35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.result-time{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:18px}
+.btn-outline{background:transparent;color:#FFD700;border:2px solid rgba(255,215,0,.3);box-shadow:none;margin-bottom:8px}
+.btn-outline:hover{border-color:#FFD700;box-shadow:0 0 15px rgba(255,215,0,.2)}
 
-.rank-card{background:rgba(255,255,255,.95);border-radius:18px;padding:18px;margin:14px}
-.rank-card h2{font-size:17px;text-align:center;margin-bottom:14px;color:#667eea}
-.rank-item{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
-.rank-num{width:28px;height:28px;border-radius:50%;background:#f0f0f0;text-align:center;line-height:28px;font-size:13px;font-weight:bold;margin-right:10px;flex-shrink:0}
-.rank-item:nth-child(1) .rank-num{background:linear-gradient(135deg,#FFD700,#FFA000);color:#fff}
+.rank-card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:20px;margin:14px;position:relative;z-index:1}
+.rank-card h2{font-size:18px;text-align:center;margin-bottom:16px;color:#FFD700;font-weight:900}
+.rank-item{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.rank-num{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);text-align:center;line-height:30px;font-size:14px;font-weight:900;margin-right:12px;flex-shrink:0}
+.rank-item:nth-child(1) .rank-num{background:linear-gradient(135deg,#FFD700,#FFA000);color:#333}
 .rank-item:nth-child(2) .rank-num{background:linear-gradient(135deg,#C0C0C0,#909090);color:#fff}
 .rank-item:nth-child(3) .rank-num{background:linear-gradient(135deg,#CD7F32,#A0522D);color:#fff}
-.rank-name{flex:1;font-size:14px}.rank-score{font-size:14px;font-weight:bold;color:#667eea;margin-right:8px}.rank-level{font-size:11px;color:#999}
+.rank-name{flex:1;font-size:15px;color:#fff}
+.rank-score{font-size:15px;font-weight:900;color:#FFD700;margin-right:8px}
+.rank-level{font-size:11px;color:rgba(255,255,255,.4)}
 
-.multi-card{background:rgba(255,255,255,.95);border-radius:18px;padding:20px;margin:14px}
-.multi-card h2{font-size:16px;text-align:center;margin-bottom:12px;color:#667eea}
-.player-row{display:flex;gap:10px;margin-bottom:12px}
-.player-slot{flex:1;background:#f8f8f8;border-radius:10px;padding:12px 8px;text-align:center;font-size:12px}
-.player-slot .p-name{font-weight:bold;font-size:14px;display:block}
-.player-slot .p-score{color:#667eea;font-weight:bold;display:block}
-.player-slot.active{border:2px solid #667eea;background:#f0f0ff}
-.share-box{background:#f8f8f8;border-radius:10px;padding:12px;text-align:center;margin-top:10px;word-break:break-all;font-size:13px;color:#666}
+.history-card{margin:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:18px;position:relative;z-index:1}
+.h-item{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;line-height:20px}
+.h-item .ok{color:#81C784}.h-item .no{color:#EF5350}.h-item .a{color:rgba(255,255,255,.4);font-size:12px}
 
-.history-card{margin:14px;background:rgba(255,255,255,.95);border-radius:18px;padding:16px}
-.h-item{padding:7px 0;border-bottom:1px solid #f5f5f5;font-size:13px;line-height:19px}
-.h-item .ok{color:#2E7D32}.h-item .no{color:#C62828}.h-item .a{color:#999;font-size:11px}
-
-.tabs{display:flex;margin:8px 14px;background:rgba(255,255,255,.9);border-radius:12px;overflow:hidden}
-.tab{flex:1;text-align:center;padding:14px;font-size:14px;color:#999;cursor:pointer;user-select:none;transition:all .2s}
-.tab.on{color:#667eea;font-weight:bold;background:rgba(255,255,255,.95)}
-.empty-msg{text-align:center;color:#999;padding:20px;font-size:14px}
+.tabs{display:flex;margin:10px 14px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;overflow-x:auto;overflow-y:hidden;position:relative;z-index:1;border:1px solid rgba(255,255,255,.1)}
+.tab{flex:1;min-width:0;text-align:center;padding:14px 8px;font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;user-select:none;transition:all .3s;font-weight:700;white-space:nowrap}
+.tab.on{color:#FFD700;background:rgba(255,215,0,.1);border-radius:14px}
+.empty-msg{text-align:center;color:rgba(255,255,255,.4);padding:20px;font-size:14px}
 .confetti-piece{position:fixed;width:12px;height:12px;border-radius:3px;pointer-events:none;z-index:9999;animation:confetti 2s ease-out forwards}
+
+#battleModal,#fm,#dm{display:none}
 </style>
 </head>
 <body>
 
 <div class="header"><h1>🧠 脑筋急转弯</h1><div class="score-badge" id="badge"></div></div>
-<div class="tabs" id="tabs" style="display:none"><div class="tab on" id="tabQ">📝 答题</div><div class="tab" id="tabR">🏆 排行</div><div class="tab" id="tabH">📋 记录</div><div class="tab" id="tabM">👥 对战</div></div>
+<div class="tabs" id="tabs" style="display:none"><div class="tab on" id="tabQ">📝 答题</div><div class="tab" id="tabR">🏆 排行</div><div class="tab" onclick="openDaily()">🔥 每日</div><div class="tab" onclick="openBattle()">⚔️ 对战</div><div class="tab" onclick="openFriends()">👥 好友</div><div class="tab" id="tabH">📋 记录</div><div class="tab" id="tabM">👥 对战</div></div>
 
 <!-- menu -->
 <div class="menu-card" id="menu">
@@ -132,7 +135,7 @@ body{font-family:system-ui,sans-serif;background:linear-gradient(135deg,#667eea 
   <button class="btn btn-outline" id="btnShare" style="margin-bottom:10px" onclick="shareLink()" ontouchend="shareLink();event.preventDefault()">📤 邀请好友对战</button>
   <div class="share-box" id="shareBox" style="display:none">
     <p>把这个链接发给朋友，两个人都在同一页面就能看到彼此的分数：</p>
-    <p id="shareUrl" style="font-weight:bold;margin-top:6px;color:#667eea;word-break:break-all;font-size:12px"></p>
+    <p id="shareUrl" style="font-weight:bold;margin-top:6px;color:#FFD700;word-break:break-all;font-size:12px"></p>
   </div>
 </div>
 
@@ -154,6 +157,7 @@ function sfx_win(){beep(523,.1);setTimeout(function(){beep(659,.1)},100);setTime
 
 // === 题库 ===
 var QS=[{q:"什么东西越洗越脏？",a:"水"},{q:"什么人一年只上一天班？",a:"圣诞老人"},{q:"什么车寸步难行？",a:"风车"},{q:"什么时候1+1不等于2？",a:"算错的时候"},{q:"什么花不能浇水？",a:"烟花"},{q:"什么桥不能走？",a:"鹊桥"},{q:"什么人最不怕冷？",a:"雪人"},{q:"什么蛋中看不中吃？",a:"脸蛋"},{q:"什么鸡没有毛？",a:"田鸡"},{q:"什么鱼不能吃？",a:"木鱼"},{q:"什么鸟不会飞？",a:"鸵鸟"},{q:"什么瓜不能吃？",a:"傻瓜"},{q:"什么河没有水？",a:"银河"},{q:"什么书买不到？",a:"遗书"},{q:"什么东西借了不用还？",a:"光"},{q:"什么东西越晒越湿？",a:"冰"},{q:"什么门永远关不上？",a:"球门"},{q:"什么话世界通用？",a:"电话"},{q:"什么东西越生气越大？",a:"气球"},{q:"什么东西有头没脚？",a:"火柴"}];
+var QN=[{q:"三个人分五个苹果，怎样才能平均分？",a:"榨成苹果汁"},{q:"什么东西越用越不亮？",a:"脑子"},{q:"如果昨天是明天的话，那今天就是周五，请问实际上今天是周几？",a:"周三"},{q:"小明家有三个孩子，老大叫大毛，老二叫二毛，老三叫什么？",a:"小明"},{q:"5个人5天吃5个馒头，10个人10天吃几个馒头？",a:"20"},{q:"抽屉里有黑白袜子各5只，闭眼至少要拿几只才能保证有一双同色？",a:"3"},{q:"一个房间里有10支蜡烛，吹灭3支，还剩几支？",a:"10"},{q:"树上有10只鸟，开枪打死1只，还剩几只？",a:"0"},{q:"什么时候2比5大，0比1大？",a:"玩石头剪刀布时"},{q:"远看山有色，近听水无声，春去花还在，人来鸟不惊（打一物）",a:"画"},{q:"有面没有口，有脚没有手，虽有四只脚，自己不会走（打一物）",a:"桌子"},{q:"一个小姑娘，生在水中央，身穿粉红衫，坐在绿船上（打一植物）",a:"荷花"},{q:"脱下红黄衣，七八个兄弟，紧紧抱一起，酸甜各有味（打一水果）",a:"橘子"},{q:"五个兄弟，住在一起，名字不同，高矮不齐（打一物）",a:"手指"},{q:"千条线，万条线，掉在水里看不见（打一自然现象）",a:"雨"},{q:"左一片右一片，两片东西不见面（打一器官）",a:"耳朵"},{q:"白白胖胖，肚里有料，丢进开水，浮在面上（打一食物）",a:"汤圆"},{q:"身披硬铠甲，慢慢爬呀爬，雨天路上走，晴天藏在家（打一动物）",a:"蜗牛"},{q:"黑黑一间房，平时不开窗，窗子一打开，把你捉进房（打一物）",a:"照相机"},{q:"一年中哪个月有28天？",a:"每个月"},{q:"专治各种不服的东西是什么？",a:"老婆"},{q:"世界上哪里手机信号最差？",a:"考场"},{q:"什么车最贵但又不能开？",a:"购物车"},{q:"什么节日你收到最多的假祝福？",a:"愚人节"},{q:"什么东西你每天用却从来没人说谢谢？",a:"马桶"},{q:"什么地方去的人越少就越成功？",a:"医院"},{q:"一个人空着肚子能吃几个鸡蛋？",a:"一个（吃第二个就不是空肚子了）"},{q:"什么比乌鸦更讨厌？",a:"乌鸦嘴"},{q:"什么人最怕热？",a:"雪人"},{q:"什么狗不会叫？",a:"热狗"},{q:"什么鸭没有毛？",a:"丑小鸭"},{q:"什么羊不能吃？",a:"替罪羊"},{q:"什么杯不能喝水？",a:"世界杯"},{q:"什么花不能送人？",a:"没钱花"},{q:"什么奶最有钱？",a:"二奶"},{q:"什么人最爱打电话？",a:"热线电话"},{q:"什么猫最贵？",a:"天猫"},{q:"什么马不会跑？",a:"二维码"},{q:"什么刀不能切菜？",a:"剪刀"},{q:"人体最小的一块骨头在哪？",a:"耳朵"},{q:"打喷嚏时心脏会停止跳动一瞬间，真的吗？",a:"假的"},{q:"骆驼的驼峰里装的是什么？",a:"脂肪"},{q:"地球绕太阳转一圈需要多久？",a:"一年"},{q:"人体最大的器官是？",a:"皮肤"},{q:"先有鸡还是先有蛋？",a:"蛋"},{q:"蚊子有牙齿吗？",a:"有"},{q:"企鹅会飞吗？",a:"会（在水里）"},{q:"变色龙为什么会变色？",a:"不是伪装"},{q:"香蕉是树吗？",a:"不是"},];
 var QM=[{q:"什么东西买的人知道用的人知道只有自己不知道？",a:"棺材"},{q:"什么时候四减一等于五？",a:"四个角切掉一个"},{q:"什么东西越用越有钱？",a:"存钱罐"},{q:"什么东西越热越高？",a:"温度计"},{q:"什么东西破了比不破好？",a:"纪录"},{q:"什么布剪不断？",a:"瀑布"},{q:"什么票最危险？",a:"绑票"},{q:"什么东西走的比风还快？",a:"消息"},{q:"什么表不能看时间？",a:"水表"},{q:"什么时候10+4=2？",a:"下午两点"},{q:"什么东西一直往上走但从不回来？",a:"年龄"},{q:"什么数字最听话？",a:"一百（百依百顺）"},{q:"什么时候钟表走得最快？",a:"闹钟响的时候"},{q:"什么东西看不见但能让你摔倒？",a:"坑"},{q:"什么海最值钱？",a:"脑海"},{q:"什么人不用电？",a:"缅甸人（免电）"},{q:"什么东西人人见过却没人说得出颜色？",a:"空气"},{q:"什么东西外面热里面冷？",a:"热水瓶"},{q:"什么东西你越想让别人知道别人越不想知道？",a:"秘密"},{q:"什么东西一次性用两次？",a:"筷子"}];
 var QH=[{q:"什么东西你越想抓住它就越抓不住？",a:"沙子"},{q:"什么东西早上四条腿中午两条腿晚上三条腿？",a:"人"},{q:"一个人掉进水里头发却没湿，为什么？",a:"他是光头"},{q:"一头头朝北的牛原地右转三圈再左转两圈，尾巴朝哪？",a:"朝下"},{q:"什么时候一看就知道大难临头？",a:"看到大难两个字"},{q:"什么东西你走它就走你停它就停？",a:"影子"},{q:"什么东西所有人都想拥有但拥有了都嫌累赘？",a:"负担"},{q:"什么时候人人都是百万富翁？",a:"玩游戏的时候"},{q:"什么东西拿起来很轻放下去很重？",a:"包袱"},{q:"什么样的路永远走不到尽头？",a:"思路"},{q:"什么东西无处不在却没人想看见？",a:"黑暗"},{q:"什么东西越分越多？",a:"快乐"},{q:"世界上什么话最多人讲却最少人听懂？",a:"梦话"},{q:"什么时候面前放一堆钱不敢拿？",a:"假钱的时候"},{q:"什么东西人人都见过却永远忘不掉？",a:"自己的脸"},{q:"什么东西可以将世界连在一起却只有一条线？",a:"网线"},{q:"什么东西越多人用越不值钱？",a:"秘密"},{q:"什么猫不会抓老鼠？",a:"熊猫"},{q:"什么时候你确定是世界末日到了？",a:"停电的时候"},{q:"什么时候你确定你离成功只差一步？",a:"做对99%的题目的时候"}];
 
@@ -176,7 +180,7 @@ function login(){
 
 function start(){
   S.round=1;S.ok=0;S.hist=[];S.combo=0;S.maxCombo=0;S.startTime=Date.now();
-  var pool=S.level===3?QH:S.level===2?QS.concat(QM):QS;
+  var pool=S.level===3?QH:S.level===2?QS.concat(QM).concat(QN):QS.concat(QN);
   S.list=pool.slice().sort(function(){return Math.random()-0.5}).slice(0,10);
   G('result').style.display='none';G('rank').style.display='none';G('hist').style.display='none';
   G('multi').style.display='none';G('quiz').style.display='block';G('comboBadge').style.display='none';
@@ -309,6 +313,245 @@ G('tabM').addEventListener('click',function(){goTab('m')});G('tabM').addEventLis
 var saved=localStorage.getItem('bt_nick');
 if(saved){S.nick=saved;S.score=parseInt(localStorage.getItem('bt_'+saved)||0,10);S.level=parseInt(localStorage.getItem('bt_lv_'+saved)||1,10);setDiff(S.level);G('badge').textContent=S.nick+' · '+S.score+'分';G('menu').style.display='none';G('tabs').style.display='flex';start()}
 })();
+
+var GW=null;
+function openBattle(){
+  var m=document.getElementById('bm');m.style.display='flex';
+  document.getElementById('br').style.display='none';document.getElementById('bj').style.display='block';
+  document.getElementById('bname').value=S.nick||'';
+}
+function closeBattle(){document.getElementById('bm').style.display='none';if(GW){GW.send(JSON.stringify({action:'leave'}));GW.close();GW=null}}
+function startBattle(){
+  var n=document.getElementById('bname').value.trim();
+  var r=document.getElementById('broom').value.trim()||'888';
+  if(!n)return;
+  document.getElementById('bj').style.display='none';document.getElementById('br').style.display='block';
+  document.getElementById('bh').textContent='正在加入房间...';
+  document.getElementById('pn1').textContent=n;document.getElementById('pn2').textContent='等待对手';
+  document.getElementById('ps1').textContent='0';document.getElementById('ps2').textContent='0';
+  document.getElementById('brem').style.display='none';document.getElementById('bx').style.display='none';
+  document.getElementById('bq').style.display='none';document.getElementById('bi').style.display='none';
+  var url=(location.protocol=='https:'?'wss://':'ws://')+location.hostname+':8914';
+  GW=new WebSocket(url);
+  GW.onopen=function(){GW.send(JSON.stringify({action:'join',room:r,name:n}));document.getElementById('bh').textContent='等待对手...';};
+  GW.onmessage=function(e){
+    var d=JSON.parse(e.data);
+    if(d.type=='player_joined'){document.getElementById('pn1').textContent=d.players[0]?d.players[0].name:'你';document.getElementById('pn2').textContent=d.players[1]?d.players[1].name:'等待中'}
+    if(d.type=='match_start'){document.getElementById('pn1').textContent=d.players[0].name;document.getElementById('pn2').textContent=d.players[1].name;document.getElementById('bh').textContent='⚡对战开始'}
+    if(d.type=='question'){document.getElementById('bq').textContent=d.index+'/'+d.total+' '+d.question;document.getElementById('bq').style.display='block';document.getElementById('bi').style.display='block';document.getElementById('bi').value='';document.getElementById('bi').focus();document.getElementById('bh').textContent=''}
+    if(d.type=='answer_result'){document.getElementById('ps1').textContent=d.scores[Object.keys(d.scores)[0]]||0;document.getElementById('ps2').textContent=d.scores[Object.keys(d.scores)[1]]||0;document.getElementById('bx').textContent=d.correct?'✅ 答对了！':'❌';document.getElementById('bx').style.display='block';document.getElementById('bx').style.color=d.correct?'#81C784':'#EF5350'}
+    if(d.type=='match_end'){document.getElementById('bq').style.display='none';document.getElementById('bi').style.display='none';document.getElementById('brem').style.display='block';document.getElementById('bh').textContent='';var sc=d.scores,ks=Object.keys(sc);document.getElementById('ps1').textContent=sc[ks[0]]||0;document.getElementById('ps2').textContent=sc[ks[1]]||0;document.getElementById('bx').textContent='🏆 '+d.winner_name+' 赢了！';document.getElementById('bx').style.color='#667eea';var bonus=d.winner&&sc[d.winner]?sc[d.winner]:0;if(bonus){var old=parseInt(localStorage.getItem('bt_'+n)||0);localStorage.setItem('bt_'+n,old+bonus)}}
+    if(d.type=='player_left'){document.getElementById('bh').textContent='对手离开'}
+  };
+  GW.onerror=function(){document.getElementById('bh').textContent='连接失败'};
+  GW.onclose=function(){document.getElementById('bh').textContent='连接断开'};
+}
+document.getElementById('bi').addEventListener('keydown',function(e){
+  if(e.key=='Enter'&&GW&&GW.readyState==1){var a=document.getElementById('bi').value.trim();if(a){GW.send(JSON.stringify({action:'answer',answer:a}));document.getElementById('bi').value=''}}
+});
+
+
+// 好友系统：基于localStorage的简化实现
+var FC={}; // friend_code -> {nickname, score, level}
+function openFriends(){
+  var m=document.getElementById('fm');m.style.display='flex';
+  if(!S.nick){document.getElementById('frlist').innerHTML='<div style="padding:20px;color:#999">请先在答题页取个名字</div>';return}
+  // 生成/读取邀请码
+  var code=localStorage.getItem('bt_fc_'+S.nick);
+  if(!code){code='FC'+Math.random().toString(36).substring(2,8).toUpperCase();localStorage.setItem('bt_fc_'+S.nick,code)}
+  document.getElementById('fcode').value=code;
+  
+  // 读取已添加的好友
+  var friends=JSON.parse(localStorage.getItem('bt_friends_'+S.nick)||'[]');
+  // 也读取全局玩家
+  var all=[];
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    if(k.indexOf('bt_')===0&&k!=='bt_nick'&&k.indexOf('bt_fc_')<0&&k.indexOf('bt_friends_')<0&&k.indexOf('bt_lv_')<0){
+      var n=k.replace('bt_','');
+      all.push({n:n,s:parseInt(localStorage.getItem(k)||0)});
+    }
+  }
+  all.sort(function(a,b){return b.s-a.s});
+  
+  // 过滤好友
+  var flist=[];
+  for(var i=0;i<all.length;i++){
+    for(var j=0;j<friends.length;j++){
+      if(all[i].n===friends[j]||all[i].n===S.nick){
+        flist.push(all[i]);
+        break;
+      }
+    }
+  }
+  if(flist.length===0&&all.length>0)flist.push(all[0]); // 至少显示自己
+  
+  var h='';
+  for(var i=0;i<Math.min(flist.length,20);i++){
+    var isMe=flist[i].n===S.nick;
+    h+='<div style="display:flex;align-items:center;padding:10px;border-bottom:1px solid #f0f0f0;'+(isMe?'background:rgba(255,215,0,.1);border-radius:8px':'')+'"><div style="width:26px;height:26px;border-radius:50%;background:'+['#FFD700','#C0C0C0','#CD7F32','#f0f0f0'][Math.min(i,3)]+';text-align:center;line-height:26px;font-size:13px;font-weight:bold;margin-right:10px;color:#fff">'+(i+1)+'</div><div style="flex:1;text-align:left;font-size:14px">'+flist[i].n+'</div><div style="font-weight:bold;color:#FFD700">'+flist[i].s+'分</div></div>';
+  }
+  if(flist.length===0)h='<div style="padding:20px;color:#999">还没有好友，用邀请码添加好友吧</div>';
+  document.getElementById('frlist').innerHTML=h;
+}
+function copyCode(){
+  var code=document.getElementById('fcode').value;
+  if(navigator.clipboard){navigator.clipboard.writeText(code);alert('已复制邀请码: '+code)}
+  else{alert('你的邀请码: '+code)}
+}
+function joinFriend(){
+  var code=document.getElementById('fjoin').value.trim();
+  if(!code)return;
+  // 查找这个邀请码对应的玩家
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    if(k.indexOf('bt_fc_')===0&&localStorage.getItem(k)===code){
+      var friendName=k.replace('bt_fc_','');
+      var friends=JSON.parse(localStorage.getItem('bt_friends_'+S.nick)||'[]');
+      if(friends.indexOf(friendName)<0&&friendName!==S.nick){
+        friends.push(friendName);
+        localStorage.setItem('bt_friends_'+S.nick,JSON.stringify(friends));
+        alert('已添加好友: '+friendName);
+        openFriends();
+      }else{alert(friendName===S.nick?'不能添加自己':'已经是好友了')}
+      return;
+    }
+  }
+  alert('未找到该邀请码的好友');
+}
+
+var DQ=[{q:"什么东西早上四条腿中午两条腿晚上三条腿？",a:"人"},{q:"一头头朝北的牛原地右转三圈再左转两圈，尾巴朝哪？",a:"朝下"},{q:"什么时候一看就知道大难临头？",a:"看到大难两个字"},{q:"一个人掉进水里头发却没湿为什么？",a:"光头"},{q:"什么东西你越想抓住就越抓不住？",a:"沙子"},{q:"什么东西拿起来很轻放下去很重？",a:"包袱"},{q:"什么时候人人都是百万富翁？",a:"做梦"},{q:"什么猫不会抓老鼠？",a:"熊猫"},{q:"什么海最值钱？",a:"脑海"},{q:"什么东西越多人知道越不值钱？",a:"秘密"},{q:"什么人永远不用电？",a:"缅甸人"},{q:"什么数字最听话？",a:"一百"},{q:"什么时候面前放一堆钱不敢拿？",a:"假钱"},{q:"什么东西可以将世界连在一起却只有一条线？",a:"网线"},{q:"什么东西无处不在却没人想看见？",a:"黑暗"}];
+var DD={q:0,done:0,ok:0,list:[]};
+function openDaily(){
+  var m=document.getElementById('dm');m.style.display='flex';
+  if(!S.nick){document.getElementById('ddate').textContent='请先在答题页取名';return}
+  // 根据日期hash选3道题
+  var d=new Date();var day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  document.getElementById('ddate').textContent=day;
+  var seed=parseInt(d.getFullYear().toString()+d.getMonth().toString()+d.getDate().toString());
+  var today=JSON.parse(localStorage.getItem('bt_daily_'+day)||'{"done":false,"ok":0}');
+  if(today.done){
+    document.getElementById('dcomplete').style.display='block';
+    document.getElementById('dscore').textContent='今日已完成！答对 '+today.ok+'/3 题';
+    document.getElementById('dhint').textContent='明天再来挑战吧 🔥';
+    document.getElementById('dstart').style.display='none';
+    document.getElementById('dq').style.display='none';
+    document.getElementById('di').style.display='none';
+    document.getElementById('dx').style.display='none';
+  }else{
+    document.getElementById('dcomplete').style.display='none';
+    document.getElementById('dstart').style.display='block';
+    document.getElementById('dq').style.display='none';
+    document.getElementById('di').style.display='none';
+    document.getElementById('dx').style.display='none';
+    document.getElementById('dr').textContent='';
+  }
+}
+function startDaily(){
+  var d=new Date();var day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  // 用seed伪随机选3题
+  var pool=DQ.slice();
+  var list=[];
+  for(var i=0;i<3;i++){
+    var idx=Math.floor(((seed*(i+1)*7919)%10007)/10007*pool.length);
+    list.push(pool.splice(idx,1)[0]);
+  }
+  DD={q:0,done:false,ok:0,list:list};
+  document.getElementById('dstart').style.display='none';
+  document.getElementById('dcomplete').style.display='none';
+  showQ();
+}
+function showQ(){
+  if(DD.q>=3){
+    // 完成
+    var d=new Date();var day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    localStorage.setItem('bt_daily_'+day,JSON.stringify({done:true,ok:DD.ok}));
+    var bonus=DD.ok*5;
+    S.score+=bonus;localStorage.setItem('bt_'+S.nick,S.score);
+    document.getElementById('badge').textContent=S.nick+' · '+S.score+'分';
+    document.getElementById('dq').style.display='none';document.getElementById('di').style.display='none';document.getElementById('dx').style.display='none';
+    document.getElementById('dcomplete').style.display='block';
+    document.getElementById('dscore').textContent='今日挑战完成！答对 '+DD.ok+'/3 题';
+    document.getElementById('dhint').textContent='获得 +'+bonus+' 积分！明天再来 🔥';
+    document.getElementById('dr').textContent='';
+    return;
+  }
+  document.getElementById('dq').textContent='第'+(DD.q+1)+'/3题: '+DD.list[DD.q].q;
+  document.getElementById('dq').style.display='block';document.getElementById('di').style.display='block';document.getElementById('di').value='';
+  document.getElementById('dx').style.display='none';document.getElementById('dr').textContent='';
+  setTimeout(function(){document.getElementById('di').focus()},100);
+}
+document.getElementById('di').addEventListener('keydown',function(e){
+  if(e.key!='Enter'||DD.q>=3)return;
+  var a=document.getElementById('di').value.trim();if(!a)return;
+  var c=DD.list[DD.q].a;
+  var ok=!!(a&&(c.indexOf(a)>=0||a.indexOf(c)>=0));
+  if(ok)DD.ok++;
+  document.getElementById('dx').textContent=ok?'✅ 正确！':'❌ 答案是: '+c;
+  document.getElementById('dx').style.display='block';document.getElementById('dx').style.color=ok?'#81C784':'#EF5350';
+  document.getElementById('di').value='';DD.q++;
+  setTimeout(showQ,ok?600:1800);
+});
 </script>
+
+<div id="bm" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center" onclick="if(event.target===this)closeBattle()">
+  <div style="background:rgba(30,30,60,.95);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:22px;width:92%;max-width:420px;text-align:center">
+    <h2 style="margin-bottom:14px">⚔️ 实时对战</h2>
+    <div id="br" style="display:none">
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <div style="flex:1;background:rgba(102,126,234,.15);border-radius:10px;padding:12px 6px"><b id="pn1" style="color:#FFD700">你</b><br><span id="ps1" style="font-size:26px;font-weight:bold;color:#FFD700">0</span></div>
+        <div style="flex:1;background:rgba(255,107,107,.15);border-radius:10px;padding:12px 6px"><b id="pn2" style="color:#FF6B6B">等待中</b><br><span id="ps2" style="font-size:26px;font-weight:bold;color:#FF6B6B">0</span></div>
+      </div>
+      <div id="bq" style="background:rgba(255,215,0,.1);border-radius:10px;padding:16px;margin-bottom:10px;font-size:18px;display:none;min-height:50px"></div>
+      <div id="bh" style="font-size:13px;color:#999;margin-bottom:6px;padding:4px"></div>
+      <input id="bi" placeholder="输入答案" style="border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:14px;width:100%;margin-bottom:8px;font-size:16px;display:none;background:rgba(255,255,255,.08);color:#fff">
+      <div id="bx" style="font-weight:bold;font-size:15px;display:none;padding:6px"></div>
+      <button class="btn" id="brem" style="display:none;background:linear-gradient(135deg,#FF6B35,#FF8C42);margin-top:6px" onclick="startBattle()">🔄 再来一局</button>
+    </div>
+    <div id="bj">
+      <input id="bname" placeholder="你的昵称" style="border:2px solid rgba(255,215,0,.3);border-radius:14px;padding:12px;width:100%;margin-bottom:8px;font-size:16px;text-align:center">
+      <input id="broom" value="888" placeholder="房间号" style="border:2px solid #ddd;border-radius:10px;padding:12px;width:100%;margin-bottom:12px;font-size:16px;text-align:center">
+      <button class="btn" onclick="startBattle()" style="background:linear-gradient(135deg,#FF6B35,#FF8C42)">🎮 进入对战</button>
+    </div>
+    <button class="btn btn-outline" style="margin-top:8px" onclick="closeBattle()">关闭</button>
+  </div>
+</div>
+
+<div id="fm" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center" onclick="if(event.target===this)document.getElementById('fm').style.display='none'">
+  <div style="background:rgba(30,30,60,.95);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:22px;width:92%;max-width:420px;text-align:center">
+    <h2 style="margin-bottom:14px">👥 好友排行</h2>
+    <div id="frlist" style="max-height:50vh;overflow-y:auto;margin-bottom:12px">
+      <div style="padding:20px;color:#999">加载中...</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input id="fcode" placeholder="你的邀请码" readonly style="flex:1;border:2px solid #ddd;border-radius:10px;padding:10px;font-size:14px;text-align:center;background:#f8f8f8">
+      <button class="btn btn-outline" style="width:auto;padding:10px 16px;font-size:14px;white-space:nowrap" onclick="copyCode()">📋 复制</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input id="fjoin" placeholder="输入好友邀请码" style="flex:1;border:2px solid #ddd;border-radius:10px;padding:10px;font-size:14px;text-align:center">
+      <button class="btn btn-outline" style="width:auto;padding:10px 16px;font-size:14px;white-space:nowrap" onclick="joinFriend()">➕ 添加</button>
+    </div>
+    <button class="btn btn-outline" style="margin-top:6px" onclick="document.getElementById('fm').style.display='none'">关闭</button>
+  </div>
+</div>
+
+<div id="dm" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center" onclick="if(event.target===this)document.getElementById('dm').style.display='none'">
+  <div style="background:rgba(30,30,60,.95);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:22px;width:92%;max-width:420px;text-align:center">
+    <div style="font-size:28px;margin-bottom:4px">🔥</div>
+    <h2 style="margin-bottom:6px">每日挑战</h2>
+    <div style="font-size:13px;color:#999;margin-bottom:14px" id="ddate"></div>
+    <div id="dq" style="background:linear-gradient(135deg,rgba(255,215,0,.15),rgba(255,107,53,.15));border:2px solid rgba(255,215,0,.3);border-radius:12px;padding:18px 14px;margin-bottom:12px;font-size:18px;line-height:26px;display:none;min-height:50px"></div>
+    <div id="dr" style="margin-bottom:10px;font-size:13px"></div>
+    <input id="di" placeholder="输入你的答案" style="border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:14px;width:100%;margin-bottom:8px;font-size:16px;display:none;background:rgba(255,255,255,.08);color:#fff">
+    <div id="dx" style="font-weight:bold;font-size:15px;display:none;padding:8px"></div>
+    <div id="dcomplete" style="display:none;padding:16px;background:rgba(255,215,0,.1);border-radius:10px;margin-bottom:10px">
+      <div style="font-size:15px;font-weight:bold;margin-bottom:4px" id="dscore"></div>
+      <div style="font-size:13px;color:#999" id="dhint"></div>
+    </div>
+    <button class="btn" id="dstart" onclick="startDaily()" style="background:linear-gradient(135deg,#FFD700,#FF6B35)">🔥 开始挑战</button>
+    <button class="btn btn-outline" style="margin-top:8px" onclick="document.getElementById('dm').style.display='none'">关闭</button>
+  </div>
+</div>
 </body>
 </html>
